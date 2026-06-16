@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reef Resort Port Douglas — Where the Rainforest Meets the Reef</title>
+<meta name="description" content="Reef Resort Port Douglas — comfortable self-contained villas in the heart of Port Douglas, steps from Four Mile Beach and the Great Barrier Reef.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Raleway:wght@300;400;500;600;700;800&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+  :root {
+    --red:      #CC1122;
+    --red-dark: #A80E1B;
+    --dark:     #1A1A1A;
+    --mid:      #555;
+    --light:    #F5F4F0;
+    --border:   #E0DDD8;
+    --white:    #fff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    color: var(--dark);
+    background: var(--white);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ── LOADER ─────────────────────────────────── */
+  #loader {
+    position: fixed;
+    inset: 0;
+    background: var(--white);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    transition: opacity 0.7s ease, visibility 0.7s ease;
+  }
+  #loader.out { opacity: 0; visibility: hidden; pointer-events: none; }
+
+  .ld-logo-name {
+    font-family: 'Raleway', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    color: var(--red);
+    text-transform: uppercase;
+  }
+  .ld-logo-sub {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.62rem;
+    font-weight: 400;
+    letter-spacing: 0.38em;
+    text-transform: uppercase;
+    color: #999;
+    margin-top: -0.75rem;
+  }
+  .ld-bar {
+    width: 0;
+    height: 3px;
+    background: var(--red);
+    animation: ld-grow 0.9s ease forwards 0.3s;
+  }
+  @keyframes ld-grow { to { width: 80px; } }
+
+  /* ── NAV ─────────────────────────────────────── */
+  #nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2.5rem;
+    height: 70px;
+    background: rgba(255,255,255,0.97);
+    box-shadow: 0 1px 0 rgba(0,0,0,0.09);
+    transition: height 0.3s, background 0.3s;
+  }
+  #nav.hero-mode {
+    background: transparent;
+    box-shadow: none;
+  }
+  #nav.hero-mode .logo-name { color: var(--white); }
+  #nav.hero-mode .logo-sub  { color: rgba(255,255,255,0.6); }
+  #nav.hero-mode .nav-links a { color: rgba(255,255,255,0.85); }
+  #nav.hero-mode .nav-links a:hover { color: var(--white); }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+  .logo-wave { flex-shrink: 0; }
+  .logo-text { display: flex; flex-direction: column; line-height: 1; }
+  .logo-name {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--dark);
+    transition: color 0.3s;
+  }
+  .logo-sub {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.52rem;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #999;
+    margin-top: 0.2rem;
+    transition: color 0.3s;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2.25rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--dark);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--red); }
+
+  .nav-cta {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--red);
+    color: var(--white);
+    padding: 0.6rem 1.4rem;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--red-dark); }
+
+  /* ── HERO ─────────────────────────────────────── */
+  .hero {
+    position: relative;
+    height: 100svh;
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=85');
+    background-size: cover;
+    background-position: center 30%;
+    transform: scale(1.05);
+    animation: hero-settle 10s ease forwards;
+  }
+  @keyframes hero-settle { to { transform: scale(1); } }
+
+  .hero-dim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      160deg,
+      rgba(10,22,40,0.55) 0%,
+      rgba(10,22,40,0.2) 45%,
+      rgba(10,22,40,0.65) 100%
+    );
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 0 1.5rem;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.38em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 1.25rem;
+    opacity: 0;
+    animation: rise 0.7s ease forwards 1.3s;
+  }
+
+  .hero-h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 9vw, 7.5rem);
+    font-weight: 300;
+    line-height: 1.02;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: rise 0.8s ease forwards 1.5s;
+  }
+  .hero-h1 em {
+    font-style: italic;
+    color: rgba(255,255,255,0.9);
+  }
+
+  .hero-sub {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 300;
+    letter-spacing: 0.06em;
+    color: rgba(255,255,255,0.82);
+    margin-bottom: 2.75rem;
+    opacity: 0;
+    animation: rise 0.7s ease forwards 1.7s;
+  }
+
+  /* Booking bar */
+  .booking-bar {
+    display: inline-flex;
+    background: var(--white);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.28);
+    overflow: hidden;
+    opacity: 0;
+    animation: rise 0.7s ease forwards 1.9s;
+  }
+
+  .b-field {
+    padding: 1rem 1.75rem;
+    border-right: 1px solid var(--border);
+    cursor: pointer;
+    text-align: left;
+    min-width: 148px;
+    transition: background 0.15s;
+  }
+  .b-field:hover { background: var(--light); }
+
+  .b-label {
+    display: block;
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 0.25rem;
+  }
+  .b-val {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.92rem;
+    color: var(--dark);
+  }
+
+  .b-btn {
+    padding: 1rem 2.25rem;
+    background: var(--red);
+    color: var(--white);
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+  .b-btn:hover { background: var(--red-dark); }
+
+  /* Scroll cue */
+  .scroll-cue {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fade-in 0.7s ease forwards 2.5s;
+  }
+  .scroll-cue span {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+  }
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.6), transparent);
+    animation: pulse-line 2s ease-in-out infinite 2.6s;
+  }
+  @keyframes pulse-line {
+    0%, 100% { opacity: 0.4; }
+    50%       { opacity: 1; }
+  }
+
+  /* ── RED STRIP ───────────────────────────────── */
+  .red-strip {
+    background: var(--red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    padding: 0.95rem 2rem;
+    flex-wrap: wrap;
+  }
+  .strip-item {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.92);
+    white-space: nowrap;
+  }
+  .strip-sep {
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.35);
+    flex-shrink: 0;
+  }
+
+  /* ── SECTION HELPERS ─────────────────────────── */
+  .section-tag {
+    display: block;
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 0.85rem;
+  }
+  .section-h2 {
+    font-family: 'Raleway', sans-serif;
+    font-size: clamp(1.7rem, 3.5vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--dark);
+    margin-bottom: 1.1rem;
+  }
+  .section-body {
+    font-size: 0.97rem;
+    font-weight: 300;
+    line-height: 1.85;
+    color: var(--mid);
+  }
+  .red-rule { width: 48px; height: 3px; background: var(--red); margin-top: 2rem; }
+  .red-rule.center { margin-left: auto; margin-right: auto; }
+
+  /* ── INTRO ───────────────────────────────────── */
+  .intro {
+    padding: 6rem 2rem;
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  /* ── VILLAS ──────────────────────────────────── */
+  .villas { background: var(--light); padding: 5.5rem 2rem; }
+
+  .villas-hd { text-align: center; margin-bottom: 3rem; }
+
+  .villas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  .v-card {
+    background: var(--white);
+    overflow: hidden;
+    transition: box-shadow 0.3s, transform 0.3s;
+  }
+  .v-card:hover {
+    box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+    transform: translateY(-4px);
+  }
+
+  .v-card-img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .v-card-body { padding: 1.5rem 1.5rem 1.75rem; }
+
+  .v-card-type {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 0.35rem;
+  }
+
+  .v-card-name {
+    font-family: 'Raleway', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 0.65rem;
+  }
+
+  .v-card-desc {
+    font-size: 0.875rem;
+    font-weight: 300;
+    line-height: 1.75;
+    color: var(--mid);
+    margin-bottom: 1rem;
+  }
+
+  .v-feats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1.25rem;
+    list-style: none;
+  }
+  .v-feats li {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--mid);
+    background: var(--light);
+    padding: 0.25rem 0.65rem;
+  }
+
+  .v-link {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--red);
+    text-decoration: none;
+  }
+  .v-link:hover { text-decoration: underline; }
+
+  /* ── FACILITIES ──────────────────────────────── */
+  .facilities {
+    display: grid;
+    grid-template-columns: 55% 45%;
+    min-height: 540px;
+  }
+
+  .fac-img {
+    background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=85');
+    background-size: cover;
+    background-position: center;
+  }
+
+  .fac-panel {
+    background: var(--dark);
+    display: flex;
+    align-items: center;
+    padding: 5rem 4.5rem;
+  }
+  .fac-panel .section-tag  { color: rgba(204,17,34,0.8); }
+  .fac-panel .section-h2   { color: var(--white); }
+  .fac-panel .section-body { color: rgba(255,255,255,0.55); }
+
+  .fac-list {
+    list-style: none;
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem 2rem;
+  }
+  .fac-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.65);
+  }
+  .fac-list li::before {
+    content: '';
+    display: block;
+    width: 18px; height: 2px;
+    background: var(--red);
+    flex-shrink: 0;
+  }
+
+  /* ── GALLERY ─────────────────────────────────── */
+  .gallery { padding: 5.5rem 2rem; }
+  .gallery-hd { text-align: center; margin-bottom: 2.5rem; }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: 280px 260px;
+    gap: 6px;
+    max-width: 1140px;
+    margin: 0 auto;
+  }
+
+  .g-item { overflow: hidden; }
+  .g-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.55s ease;
+  }
+  .g-item:hover img { transform: scale(1.06); }
+
+  .g1 { grid-column: 1 / 6;  grid-row: 1; }
+  .g2 { grid-column: 6 / 9;  grid-row: 1; }
+  .g3 { grid-column: 9 / 13; grid-row: 1 / 3; }
+  .g4 { grid-column: 1 / 4;  grid-row: 2; }
+  .g5 { grid-column: 4 / 9;  grid-row: 2; }
+
+  /* ── LOCATION ────────────────────────────────── */
+  .location { background: var(--light); padding: 6rem 2rem; }
+  .location-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    align-items: center;
+  }
+  .location-img {
+    width: 100%; height: 420px;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* ── CTA ─────────────────────────────────────── */
+  .cta {
+    background: var(--red);
+    padding: 6.5rem 2rem;
+    text-align: center;
+    color: var(--white);
+  }
+  .cta-title {
+    font-family: 'Raleway', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    margin-bottom: 0.75rem;
+  }
+  .cta-sub {
+    font-size: 1rem;
+    font-weight: 300;
+    opacity: 0.85;
+    margin-bottom: 2.5rem;
+  }
+  .btn-white {
+    display: inline-block;
+    background: var(--white);
+    color: var(--red);
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 1rem 2.75rem;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .btn-white:hover { background: rgba(255,255,255,0.9); }
+
+  /* ── FOOTER ──────────────────────────────────── */
+  footer {
+    background: #111;
+    padding: 4.5rem 2.5rem 2.25rem;
+  }
+
+  .foot-top {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr 1fr;
+    gap: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    margin-bottom: 2rem;
+  }
+
+  .foot-logo-name {
+    font-family: 'Raleway', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-top: 0.5rem;
+    margin-bottom: 0.2rem;
+  }
+  .foot-logo-sub {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.55rem;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    margin-bottom: 1rem;
+  }
+  .foot-address {
+    font-size: 0.82rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.38);
+    line-height: 1.75;
+  }
+
+  .foot-col h4 {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 1rem;
+  }
+  .foot-col ul { list-style: none; }
+  .foot-col li { margin-bottom: 0.5rem; }
+  .foot-col a {
+    font-size: 0.82rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .foot-col a:hover { color: var(--white); }
+
+  .foot-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .foot-bottom p {
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.18);
+  }
+
+  /* ── ANIMATIONS ──────────────────────────────── */
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  /* Reveal up */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  /* Reveal from left */
+  .reveal-left {
+    opacity: 0;
+    transform: translateX(-44px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .reveal-left.in { opacity: 1; transform: translateX(0); }
+
+  /* Reveal from right */
+  .reveal-right {
+    opacity: 0;
+    transform: translateX(44px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .reveal-right.in { opacity: 1; transform: translateX(0); }
+
+  .d1 { transition-delay: 0.1s; }
+  .d2 { transition-delay: 0.2s; }
+  .d3 { transition-delay: 0.3s; }
+
+  /* Image overlay reveal — a colour panel that wipes away */
+  .img-reveal { position: relative; overflow: hidden; }
+  .img-reveal::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    transform: translateX(0%);
+    transition: transform 1s cubic-bezier(0.77, 0, 0.175, 1);
+  }
+  .img-reveal-light::after { background: var(--light); }
+  .img-reveal-dark::after  { background: #1A1A1A; }
+  .img-reveal.in::after    { transform: translateX(101%); }
+
+  /* Red rule draw */
+  .red-rule {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.75s cubic-bezier(0.77, 0, 0.175, 1) 0.3s;
+  }
+  .red-rule.center { transform-origin: center; }
+  .red-rule.in     { transform: scaleX(1); }
+
+  /* Gallery items stagger */
+  .g-item {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+  .g-item.in { opacity: 1; transform: translateY(0); }
+
+  /* Facility list stagger */
+  .fac-list li {
+    opacity: 0;
+    transform: translateX(-14px);
+    transition: opacity 0.45s ease, transform 0.45s ease;
+  }
+  .fac-list li.in { opacity: 1; transform: translateX(0); }
+
+  /* ── RESPONSIVE ──────────────────────────────── */
+  @media (max-width: 900px) {
+    #nav { padding: 0 1.25rem; }
+    .nav-links { display: none; }
+    .booking-bar { flex-direction: column; width: 88%; max-width: 310px; }
+    .b-field { border-right: none; border-bottom: 1px solid var(--border); }
+    .villas-grid { grid-template-columns: 1fr; }
+    .facilities { grid-template-columns: 1fr; }
+    .fac-img { height: 280px; }
+    .fac-panel { padding: 4rem 2rem; }
+    .gallery-grid {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 200px 200px 200px;
+    }
+    .g1 { grid-column: 1 / 3; grid-row: 1; }
+    .g2 { grid-column: 1;     grid-row: 2; }
+    .g3 { grid-column: 2;     grid-row: 2 / 4; }
+    .g4 { grid-column: 1;     grid-row: 3; }
+    .g5 { grid-column: 1 / 3; grid-row: 4; height: 200px; }
+    .location-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .location-img { height: 260px; }
+    .foot-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .foot-bottom { flex-direction: column; gap: 0.4rem; text-align: center; }
+    .red-strip { gap: 0.75rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── LOADER ─────────────────────────────────────── -->
+<div id="loader">
+  <svg width="40" height="26" viewBox="0 0 40 26" fill="none">
+    <path d="M2 11 C7 5 13 18 19 11 C25 4 31 18 38 11" stroke="#CC1122" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+    <path d="M2 18 C7 12 13 25 19 18 C25 11 31 25 38 18" stroke="#CC1122" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.35"/>
+  </svg>
+  <div class="ld-logo-name">Reef Resort</div>
+  <div class="ld-logo-sub">Port Douglas</div>
+  <div class="ld-bar"></div>
+</div>
+
+<!-- ── NAV ───────────────────────────────────────── -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <svg class="logo-wave" width="36" height="22" viewBox="0 0 36 22" fill="none">
+      <path d="M2 9 C6 4 11 15 16 9 C21 3 26 15 31 9 C33 7 35 10 36 8" stroke="#CC1122" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <path d="M2 16 C6 11 11 22 16 16 C21 10 26 22 31 16 C33 14 35 17 36 15" stroke="#CC1122" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.35"/>
+    </svg>
+    <div class="logo-text">
+      <span class="logo-name">Reef Resort</span>
+      <span class="logo-sub">Port Douglas</span>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#villas">Our Villas</a></li>
+    <li><a href="#facilities">Facilities</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#location">Location</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+
+  <a href="#book" class="nav-cta">Book Direct &amp; Save</a>
+</nav>
+
+<!-- ── HERO ──────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-dim"></div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Reef Resort · Port Douglas · Far North Queensland</p>
+    <h1 class="hero-h1">
+      Where the Rainforest<br>
+      <em>Meets the Reef</em>
+    </h1>
+    <p class="hero-sub">
+      Self-contained villas in the heart of Port Douglas — steps from Four Mile Beach
+    </p>
+
+    <div class="booking-bar" id="book">
+      <div class="b-field">
+        <span class="b-label">Check In</span>
+        <span class="b-val">Select Date</span>
+      </div>
+      <div class="b-field">
+        <span class="b-label">Check Out</span>
+        <span class="b-val">Select Date</span>
+      </div>
+      <div class="b-field">
+        <span class="b-label">Guests</span>
+        <span class="b-val">2 Guests</span>
+      </div>
+      <button class="b-btn">Book Now</button>
+    </div>
+  </div>
+
+  <div class="scroll-cue">
+    <span>Discover</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ── RED STRIP ─────────────────────────────────── -->
+<div class="red-strip">
+  <span class="strip-item">4-Star Resort</span>
+  <div class="strip-sep"></div>
+  <span class="strip-item">Walk to Four Mile Beach</span>
+  <div class="strip-sep"></div>
+  <span class="strip-item">Self-Contained Villas</span>
+  <div class="strip-sep"></div>
+  <span class="strip-item">Great Barrier Reef Gateway</span>
+  <div class="strip-sep"></div>
+  <span class="strip-item">Book Direct &amp; Save</span>
+</div>
+
+<!-- ── INTRO ──────────────────────────────────────── -->
+<section class="intro reveal">
+  <span class="section-tag">Welcome to Reef Resort</span>
+  <h2 class="section-h2">Your tropical home base in Port Douglas</h2>
+  <p class="section-body">
+    Nestled among lush tropical gardens in the heart of Port Douglas, Reef Resort offers comfortable self-contained villas for couples, families, and groups. With the Great Barrier Reef and Daintree Rainforest on your doorstep and Four Mile Beach just a short stroll away, we're the perfect base for everything Far North Queensland has to offer.
+  </p>
+  <div class="red-rule center"></div>
+</section>
+
+<!-- ── VILLAS ─────────────────────────────────────── -->
+<section class="villas" id="villas">
+  <div class="villas-hd reveal">
+    <span class="section-tag">Accommodation</span>
+    <h2 class="section-h2">Our Villas</h2>
+    <p class="section-body" style="max-width:540px;margin:0 auto">Fully self-contained and designed for a relaxed tropical stay — whether it's just the two of you or the whole family.</p>
+  </div>
+
+  <div class="villas-grid">
+    <div class="v-card reveal d1">
+      <img class="v-card-img" src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=800&q=82" alt="Studio Villa">
+      <div class="v-card-body">
+        <div class="v-card-type">Accommodation</div>
+        <div class="v-card-name">Studio Villa</div>
+        <p class="v-card-desc">Perfect for couples. Comfortable king bed, modern kitchenette, and a private patio opening onto our tropical gardens.</p>
+        <ul class="v-feats">
+          <li>King Bed</li>
+          <li>Kitchenette</li>
+          <li>Private Patio</li>
+          <li>Air Conditioning</li>
+        </ul>
+        <a href="#book" class="v-link">View &amp; Book →</a>
+      </div>
+    </div>
+
+    <div class="v-card reveal d2">
+      <img class="v-card-img" src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=800&q=82" alt="One Bedroom Villa">
+      <div class="v-card-body">
+        <div class="v-card-type">Accommodation</div>
+        <div class="v-card-name">One Bedroom Villa</div>
+        <p class="v-card-desc">Generous living space with a separate bedroom, full kitchen, comfortable lounge, and private outdoor entertaining area.</p>
+        <ul class="v-feats">
+          <li>Separate Bedroom</li>
+          <li>Full Kitchen</li>
+          <li>Lounge Area</li>
+          <li>Air Conditioning</li>
+        </ul>
+        <a href="#book" class="v-link">View &amp; Book →</a>
+      </div>
+    </div>
+
+    <div class="v-card reveal d3">
+      <img class="v-card-img" src="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=800&q=82" alt="Two Bedroom Villa">
+      <div class="v-card-body">
+        <div class="v-card-type">Accommodation</div>
+        <div class="v-card-name">Two Bedroom Villa</div>
+        <p class="v-card-desc">Ideal for families or groups. Two bedrooms, full kitchen and laundry, spacious lounge, and a large private outdoor area.</p>
+        <ul class="v-feats">
+          <li>2 Bedrooms</li>
+          <li>Full Kitchen &amp; Laundry</li>
+          <li>Spacious Lounge</li>
+          <li>Large Patio</li>
+        </ul>
+        <a href="#book" class="v-link">View &amp; Book →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FACILITIES ──────────────────────────────────── -->
+<section class="facilities" id="facilities">
+  <div class="fac-img img-reveal img-reveal-dark"></div>
+  <div class="fac-panel">
+    <div class="reveal">
+      <span class="section-tag">Resort Facilities</span>
+      <h2 class="section-h2">Everything you need, on-site</h2>
+      <p class="section-body">From our resort pool and tropical gardens to BBQ facilities and a 24-hour reception — everything is taken care of so you can focus on enjoying Port Douglas.</p>
+      <ul class="fac-list">
+        <li>Swimming Pool</li>
+        <li>Tropical Gardens</li>
+        <li>BBQ Facilities</li>
+        <li>Guest Laundry</li>
+        <li>Tour Desk</li>
+        <li>Free Parking</li>
+        <li>Free Wi-Fi</li>
+        <li>24hr Reception</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ── GALLERY ────────────────────────────────────── -->
+<section class="gallery" id="gallery">
+  <div class="gallery-hd reveal">
+    <span class="section-tag">Gallery</span>
+    <h2 class="section-h2">See the Resort</h2>
+  </div>
+
+  <div class="gallery-grid">
+    <div class="g-item g1 img-reveal img-reveal-light">
+      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=82" alt="Four Mile Beach">
+    </div>
+    <div class="g-item g2 img-reveal img-reveal-light">
+      <img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?auto=format&fit=crop&w=600&q=82" alt="Villa interior">
+    </div>
+    <div class="g-item g3 img-reveal img-reveal-light">
+      <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=82" alt="Resort pool">
+    </div>
+    <div class="g-item g4 img-reveal img-reveal-light">
+      <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=600&q=82" alt="Daintree Rainforest">
+    </div>
+    <div class="g-item g5 img-reveal img-reveal-light">
+      <img src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=900&q=82" alt="Great Barrier Reef">
+    </div>
+  </div>
+</section>
+
+<!-- ── LOCATION ───────────────────────────────────── -->
+<section class="location" id="location">
+  <div class="location-inner">
+    <div class="reveal-left">
+      <span class="section-tag">Our Location</span>
+      <h2 class="section-h2">In the heart of Port Douglas</h2>
+      <p class="section-body" style="margin-bottom:1.25rem">
+        Reef Resort is perfectly positioned in Port Douglas — a short stroll from Four Mile Beach, the Marina, and the village's best restaurants and shops.
+      </p>
+      <p class="section-body">
+        Day trips to the Great Barrier Reef and Daintree Rainforest depart daily from the Marina just minutes away. Two UNESCO World Heritage sites, one extraordinary address.
+      </p>
+      <div class="red-rule"></div>
+    </div>
+    <div class="img-reveal img-reveal-light reveal-right" style="overflow:hidden">
+      <img class="location-img" src="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=82" alt="Port Douglas aerial view">
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ────────────────────────────────────────── -->
+<section class="cta">
+  <div class="reveal">
+    <h2 class="cta-title">Book Direct &amp; Save</h2>
+    <p class="cta-sub">Best rates guaranteed when you book directly with us. No booking fees, no third-party markups.</p>
+    <a href="#book" class="btn-white">Check Availability</a>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────── -->
+<footer id="contact">
+  <div class="foot-top">
+    <div>
+      <svg width="36" height="22" viewBox="0 0 36 22" fill="none">
+        <path d="M2 9 C6 4 11 15 16 9 C21 3 26 15 31 9 C33 7 35 10 36 8" stroke="#CC1122" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <path d="M2 16 C6 11 11 22 16 16 C21 10 26 22 31 16 C33 14 35 17 36 15" stroke="#CC1122" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.35"/>
+      </svg>
+      <div class="foot-logo-name">Reef Resort</div>
+      <div class="foot-logo-sub">Port Douglas</div>
+      <p class="foot-address">
+        99 Port Douglas Road<br>
+        Port Douglas QLD 4877<br>
+        Far North Queensland
+      </p>
+    </div>
+
+    <div class="foot-col">
+      <h4>Resort</h4>
+      <ul>
+        <li><a href="#">Our Villas</a></li>
+        <li><a href="#">Facilities</a></li>
+        <li><a href="#">Gallery</a></li>
+        <li><a href="#">Specials</a></li>
+      </ul>
+    </div>
+
+    <div class="foot-col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#">Great Barrier Reef Tours</a></li>
+        <li><a href="#">Daintree Rainforest</a></li>
+        <li><a href="#">Four Mile Beach</a></li>
+        <li><a href="#">Port Douglas Village</a></li>
+      </ul>
+    </div>
+
+    <div class="foot-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+61740995777">+61 7 4099 5777</a></li>
+        <li><a href="#">reservations@reefresort.com.au</a></li>
+        <li><a href="#">Book Direct Online</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="foot-bottom">
+    <p>© 2025 Reef Resort Port Douglas. All rights reserved.</p>
+    <p>Privacy Policy &nbsp;·&nbsp; Terms &amp; Conditions</p>
+  </div>
+</footer>
+
+<script>
+  // ── Loader ──────────────────────────────────────
+  const loader = document.getElementById('loader');
+  window.addEventListener('load', () => {
+    setTimeout(() => loader.classList.add('out'), 1100);
+  });
+
+  // ── Nav: transparent over hero ──────────────────
+  const nav  = document.getElementById('nav');
+  const hero = document.querySelector('.hero');
+
+  const updateNav = () => {
+    nav.classList.toggle('hero-mode', hero.getBoundingClientRect().bottom > 70);
+  };
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+
+  // ── Hero parallax ────────────────────────────────
+  const heroBg = document.querySelector('.hero-bg');
+  window.addEventListener('scroll', () => {
+    const sy = window.scrollY;
+    if (sy < window.innerHeight) {
+      heroBg.style.backgroundPositionY = `calc(30% + ${sy * 0.22}px)`;
+    }
+  }, { passive: true });
+
+  // ── Generic reveal observer ──────────────────────
+  // Handles .reveal, .reveal-left, .reveal-right, .img-reveal, .red-rule
+  const revealAll = document.querySelectorAll(
+    '.reveal, .reveal-left, .reveal-right, .img-reveal, .red-rule'
+  );
+  const revealIO = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        revealIO.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealAll.forEach(el => revealIO.observe(el));
+
+  // ── Gallery stagger ──────────────────────────────
+  const galleryItems = document.querySelectorAll('.g-item');
+  const galleryIO = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) {
+      galleryItems.forEach((item, i) => {
+        setTimeout(() => item.classList.add('in'), i * 100);
+      });
+      galleryIO.disconnect();
+    }
+  }, { threshold: 0.08 });
+  const galleryGrid = document.querySelector('.gallery-grid');
+  if (galleryGrid) galleryIO.observe(galleryGrid);
+
+  // ── Facility list stagger ────────────────────────
+  const facItems = document.querySelectorAll('.fac-list li');
+  const facIO = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) {
+      facItems.forEach((li, i) => {
+        setTimeout(() => li.classList.add('in'), i * 70);
+      });
+      facIO.disconnect();
+    }
+  }, { threshold: 0.2 });
+  const facList = document.querySelector('.fac-list');
+  if (facList) facIO.observe(facList);
+</script>
+</body>
+</html>
